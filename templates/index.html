@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Débit du lien — diagnostic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<main class="rig">
+
+  <!-- Face avant : identification de l'appareil + lampe d'état -->
+  <header class="rig__head">
+    <h1 class="rig__id">Débit du lien</h1>
+    <div class="lamp" id="lamp" role="status" aria-live="polite">
+      <i class="lamp__bulb"></i><span id="lampText">Prêt</span>
+    </div>
+  </header>
+
+
+  <!-- Cible du test. C'est le reglage le plus important de l'appli :
+       mesurer un serveur local revient a mesurer sa propre machine. -->
+  <div class="target" role="group" aria-label="Cible du test">
+    <button type="button" class="target__opt is-on" data-target="internet">Internet</button>
+    <button type="button" class="target__opt" data-target="local">Serveur local</button>
+  </div>
+
+  <p class="alert" id="alert" hidden></p>
+
+  <!-- SIGNATURE : le traceur. Papier millimétré, encre déposée en direct. -->
+  <section class="plot">
+    <span class="plot__bracket plot__bracket--tl"></span>
+    <span class="plot__bracket plot__bracket--tr"></span>
+    <span class="plot__bracket plot__bracket--bl"></span>
+    <span class="plot__bracket plot__bracket--br"></span>
+    <span class="plot__sweep"></span>
+    <canvas id="trace" aria-label="Tracé du débit en fonction du temps"></canvas>
+    <span class="plot__ceil" id="axisMax"></span>
+    <span class="plot__floor">0</span>
+    <div class="plot__read">
+      <span class="read__num" id="rdNum">—</span>
+      <span class="read__unit" id="rdUnit">Mb/s</span>
+    </div>
+    <div class="plot__phase" id="rdPhase">en attente</div>
+  </section>
+
+  <!-- Bloc latence : c'est ici que se joue la qualité réelle d'un lien -->
+  <section class="lat" aria-label="Latence">
+    <div class="lat__cell">
+      <span class="lat__k">Latence</span>
+      <b class="lat__v" id="mPing">—</b><i class="lat__u">ms</i>
+    </div>
+    <div class="lat__cell">
+      <span class="lat__k">Gigue</span>
+      <b class="lat__v" id="mJit">—</b><i class="lat__u">ms</i>
+    </div>
+    <div class="lat__cell" id="cellLoad">
+      <span class="lat__k">Sous charge</span>
+      <b class="lat__v" id="mLoad">—</b><i class="lat__u">ms</i>
+    </div>
+  </section>
+
+  <!-- Verdict bufferbloat, révélé seulement quand il y a quelque chose à dire -->
+  <p class="verdict" id="verdict" hidden></p>
+
+  <!-- Résultats, chacun à l'encre de son stylo -->
+  <section class="res">
+    <div class="res__row res__row--rx">
+      <span class="res__pen"></span>
+      <span class="res__name">Réception</span>
+      <span class="res__val" id="mDown">—</span>
+      <span class="res__unit" id="unitDown">Mb/s</span>
+    </div>
+    <div class="res__row res__row--tx">
+      <span class="res__pen"></span>
+      <span class="res__name">Émission</span>
+      <span class="res__val" id="mUp">—</span>
+      <span class="res__unit" id="unitUp">Mb/s</span>
+    </div>
+  </section>
+
+  <button id="go" class="go">Démarrer le test</button>
+
+  <p class="note" id="note">Mesure entre ce navigateur et le serveur. Rien n'est conservé.</p>
+
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
